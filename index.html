@@ -47,7 +47,6 @@
       gap: 16px;
     }
 
-    /* Header */
     .header {
       display: flex;
       justify-content: space-between;
@@ -99,7 +98,6 @@
       box-shadow: 0 4px 12px rgba(201, 151, 73, 0.3);
     }
 
-    /* Cards */
     .card {
       background: var(--card-bg);
       border: 1.2px solid rgba(201, 151, 73, 0.5);
@@ -127,7 +125,6 @@
       border: 1px solid rgba(201, 151, 73, 0.4);
     }
 
-    /* Inputs & Buttons */
     .input-row {
       display: flex;
       gap: 8px;
@@ -197,7 +194,6 @@
       width: 100%;
     }
 
-    /* Name List */
     .name-list {
       display: flex;
       flex-direction: column;
@@ -250,7 +246,6 @@
       padding: 14px 0;
     }
 
-    /* Form Groups */
     .form-group {
       margin-bottom: 12px;
     }
@@ -278,7 +273,6 @@
       gap: 10px;
     }
 
-    /* Status Toast */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -348,14 +342,14 @@
     .sync-status {
       font-size: 12px;
       text-align: center;
-      color: #11a67e;
+      color: #f6d591;
       margin-top: -6px;
+      word-break: break-word;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Header -->
     <div class="header">
       <div class="brand">
         <div class="brand-logo">NJ</div>
@@ -364,25 +358,22 @@
           <div class="brand-sub">অ্যাডমিন কন্ট্রোল প্যানেল (Firebase Live)</div>
         </div>
       </div>
-      <a href="nj-spin-user-v3.html" target="_blank" class="open-user-btn">ইউজার প্যানেল ↗</a>
+      <a href="nj-spin-user-v4.html" target="_blank" class="open-user-btn">ইউজার প্যানেল ↗</a>
     </div>
 
     <div class="sync-status" id="syncStatus">Firebase-এর সাথে যুক্ত হচ্ছে...</div>
 
-    <!-- Participants Card -->
     <div class="card">
       <div class="card-title">
         <span>অংশগ্রহণকারীদের নাম যোগ করুন (ইচ্ছেমতো)</span>
         <span class="badge-count" id="nameCountBadge">0 জন</span>
       </div>
 
-      <!-- Single Name Add -->
       <div class="input-row">
         <input type="text" id="newNameInput" placeholder="একটি করে নাম লিখুন..." />
         <button class="btn btn-gold" id="addNameBtn">যোগ করুন</button>
       </div>
 
-      <!-- Bulk Name Add -->
       <div class="form-group">
         <label class="label" for="bulkNamesInput">অথবা একসাথে ১০/২০ জন বা তার বেশি নাম লিখুন (প্রতি লাইনে একটি নাম বা কমা দিয়ে)</label>
         <textarea id="bulkNamesInput" placeholder="রহিম&#10;করিম&#10;মেহেদি&#10;সাকিব&#10;তানভীর"></textarea>
@@ -397,7 +388,6 @@
       </div>
     </div>
 
-    <!-- Winner Control Card -->
     <div class="card">
       <div class="card-title">
         <span>বিজয়ী নির্ধারণ (Winner Control)</span>
@@ -414,7 +404,6 @@
       <button class="btn btn-gold btn-full" id="saveWinnerBtn">বিজয়ী সেটিংস সেভ করুন</button>
     </div>
 
-    <!-- Timer & Limit Card -->
     <div class="card">
       <div class="card-title">
         <span>স্পিন সময় ও সীমা (Timer & Limit)</span>
@@ -451,7 +440,6 @@
       <button class="btn btn-gold btn-full" id="saveTimerBtn">সময় ও সীমা সেভ করুন</button>
     </div>
 
-    <!-- Live Status & Reset -->
     <div class="card">
       <div class="card-title">
         <span>বর্তমান অবস্থা ও রিসেট</span>
@@ -477,33 +465,11 @@
 
   <div class="toast" id="toast">সেভ হয়েছে!</div>
 
-  <!-- Firebase Compat SDKs -->
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyAVBrAocCDXjj-0vnSkF330n9v6IEE5A00",
-      authDomain: "spen26-275f7.firebaseapp.com",
-      databaseURL: "https://spen26-275f7-default-rtdb.firebaseio.com",
-      projectId: "spen26-275f7",
-      storageBucket: "spen26-275f7.firebasestorage.app",
-      messagingSenderId: "93781535703",
-      appId: "1:93781535703:web:9dbcb6a11226ee843d67c2"
-    };
-
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
-    const spinRef = db.ref('nj_spin');
+    const DB_BASE_URL = "https://spen26-275f7-default-rtdb.firebaseio.com/nj_spin";
 
     const SLICE_COLORS = [
-      '#1cc3ea',
-      '#088199',
-      '#11a67e',
-      '#266cf0',
-      '#8435e3',
-      '#c71fa3',
-      '#f73d72'
+      '#1cc3ea', '#088199', '#11a67e', '#266cf0', '#8435e3', '#c71fa3', '#f73d72'
     ];
 
     const syncStatus = document.getElementById('syncStatus');
@@ -544,26 +510,51 @@
       setTimeout(() => toast.classList.remove('show'), 2200);
     }
 
-    function getNames() {
-      if (!Array.isArray(currentState.names)) {
-        if (currentState.names && typeof currentState.names === 'object') {
-          return Object.values(currentState.names).filter(n => n && String(n).trim() !== '');
-        }
-        return [];
+    function normalizeNames(rawNames) {
+      if (Array.isArray(rawNames)) {
+        return rawNames.filter(n => n && String(n).trim() !== '').map(n => String(n).trim());
       }
-      return currentState.names.filter(n => n && String(n).trim() !== '');
+      if (rawNames && typeof rawNames === 'object') {
+        return Object.values(rawNames).filter(n => n && String(n).trim() !== '').map(n => String(n).trim());
+      }
+      return [];
+    }
+
+    async function dbGet() {
+      const res = await fetch(`${DB_BASE_URL}.json`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function dbPatch(patchObj) {
+      const res = await fetch(`${DB_BASE_URL}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patchObj)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function dbPut(fullObj) {
+      const res = await fetch(`${DB_BASE_URL}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(fullObj)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
     }
 
     function parseBulkInput(rawText) {
       return rawText
-        .split(/[
-,]+/)
+        .split(/[\n,]+/)
         .map(s => s.trim())
         .filter(s => s.length > 0);
     }
 
     function renderNames() {
-      const names = getNames();
+      const names = normalizeNames(currentState.names);
       nameCountBadge.textContent = `${names.length} জন`;
 
       if (names.length === 0) {
@@ -585,106 +576,150 @@
         names.map(name => `<option value="${name}" ${name === savedPreset ? 'selected' : ''}>🎯 ${name}</option>`).join('');
     }
 
-    function loadSettingsUI() {
-      const totalMins = parseFloat(currentState.cooldownMins || 0);
-      if (totalMins > 0 && totalMins % 1440 === 0) {
-        cooldownValue.value = totalMins / 1440;
-        cooldownUnit.value = '1440';
-      } else if (totalMins > 0 && totalMins % 60 === 0) {
-        cooldownValue.value = totalMins / 60;
-        cooldownUnit.value = '60';
-      } else {
-        cooldownValue.value = totalMins || 0;
-        cooldownUnit.value = '1';
-      }
-
-      const limit = parseInt(currentState.dailyLimit || 20, 10);
-      dailyLimitInput.value = limit;
+    function loadSettingsUI(forceInputs = false) {
+      const limit = parseInt(currentState.dailyLimit ?? 20, 10) || 20;
       adminLastWinner.textContent = currentState.lastWinner || '—';
       adminTodayCount.textContent = `${currentState.todayCount || 0}/${limit}`;
+
+      if (forceInputs || document.activeElement !== cooldownValue) {
+        const totalMins = parseFloat(currentState.cooldownMins || 0);
+        if (totalMins > 0 && totalMins % 1440 === 0) {
+          cooldownValue.value = totalMins / 1440;
+          cooldownUnit.value = '1440';
+        } else if (totalMins > 0 && totalMins % 60 === 0) {
+          cooldownValue.value = totalMins / 60;
+          cooldownUnit.value = '60';
+        } else {
+          cooldownValue.value = totalMins || 0;
+          cooldownUnit.value = '1';
+        }
+      }
+      if (forceInputs || document.activeElement !== dailyLimitInput) {
+        dailyLimitInput.value = limit;
+      }
     }
 
-    addNameBtn.addEventListener('click', () => {
+    async function refreshFromFirebase(forceInputs = false) {
+      try {
+        const data = (await dbGet()) || {};
+        currentState = {
+          names: normalizeNames(data.names),
+          presetWinner: data.presetWinner || '',
+          cooldownMins: data.cooldownMins !== undefined ? data.cooldownMins : 0,
+          dailyLimit: data.dailyLimit !== undefined ? data.dailyLimit : 20,
+          lastSpinTs: data.lastSpinTs || 0,
+          todayCount: data.todayCount || 0,
+          todayDate: data.todayDate || '',
+          lastWinner: data.lastWinner || ''
+        };
+        syncStatus.style.color = '#11a67e';
+        syncStatus.textContent = '● Firebase লাইভ কানেক্টেড (REST Sync)';
+        renderNames();
+        loadSettingsUI(forceInputs);
+      } catch (err) {
+        syncStatus.style.color = '#f73d72';
+        syncStatus.textContent = `Firebase ত্রুটি: ${err.message} (URL/Rules চেক করুন)`;
+      }
+    }
+
+    addNameBtn.addEventListener('click', async () => {
       const val = newNameInput.value.trim();
       if (!val) return showToast('অনুগ্রহ করে একটি নাম লিখুন!', true);
-      const names = getNames();
-      if (names.some(n => String(n).toLowerCase() === val.toLowerCase())) {
+      const names = normalizeNames(currentState.names);
+      if (names.some(n => n.toLowerCase() === val.toLowerCase())) {
         return showToast('এই নামটি ইতিমধ্যে তালিকায় আছে!', true);
       }
       names.push(val);
-      spinRef.update({ names }).then(() => {
+      try {
+        await dbPatch({ names });
         newNameInput.value = '';
+        await refreshFromFirebase();
         showToast('নাম সফলভাবে যোগ হয়েছে');
-      }).catch(() => showToast('সেভ করা যায়নি!', true));
+      } catch (err) {
+        showToast(`সেভ হয়নি: ${err.message}`, true);
+      }
     });
 
     newNameInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') addNameBtn.click();
     });
 
-    bulkAddBtn.addEventListener('click', () => {
+    bulkAddBtn.addEventListener('click', async () => {
       const parsed = parseBulkInput(bulkNamesInput.value);
       if (parsed.length === 0) return showToast('অন্তত একটি নাম লিখুন!', true);
-
-      const names = getNames();
+      const names = normalizeNames(currentState.names);
       let addedCount = 0;
       parsed.forEach(p => {
-        if (!names.some(n => String(n).toLowerCase() === p.toLowerCase())) {
+        if (!names.some(n => n.toLowerCase() === p.toLowerCase())) {
           names.push(p);
           addedCount++;
         }
       });
-
       if (addedCount === 0) return showToast('সবগুলো নাম আগেই তালিকায় আছে!', true);
-
-      spinRef.update({ names }).then(() => {
+      try {
+        await dbPatch({ names });
         bulkNamesInput.value = '';
+        await refreshFromFirebase();
         showToast(`${addedCount}টি নতুন নাম যোগ হয়েছে!`);
-      }).catch(() => showToast('সেভ করা যায়নি!', true));
+      } catch (err) {
+        showToast(`সেভ হয়নি: ${err.message}`, true);
+      }
     });
 
-    bulkReplaceBtn.addEventListener('click', () => {
+    bulkReplaceBtn.addEventListener('click', async () => {
       const parsed = parseBulkInput(bulkNamesInput.value);
       if (parsed.length === 0) return showToast('অন্তত একটি নাম লিখুন!', true);
       const unique = [];
       parsed.forEach(p => {
         if (!unique.some(u => u.toLowerCase() === p.toLowerCase())) unique.push(p);
       });
-
-      spinRef.update({ names: unique, presetWinner: '' }).then(() => {
+      try {
+        await dbPatch({ names: unique, presetWinner: '' });
         bulkNamesInput.value = '';
+        await refreshFromFirebase();
         showToast(`তালিকা আপডেট হয়েছে (${unique.length} জন)`);
-      }).catch(() => showToast('সেভ করা যায়নি!', true));
+      } catch (err) {
+        showToast(`সেভ হয়নি: ${err.message}`, true);
+      }
     });
 
-    window.deleteName = function(idx) {
-      const names = getNames();
+    window.deleteName = async function(idx) {
+      const names = normalizeNames(currentState.names);
       const removed = names.splice(idx, 1)[0];
       const updates = { names };
-      if (currentState.presetWinner === removed) {
-        updates.presetWinner = '';
-      }
-      spinRef.update(updates).then(() => {
+      if (currentState.presetWinner === removed) updates.presetWinner = '';
+      try {
+        await dbPatch(updates);
+        await refreshFromFirebase();
         showToast('নাম মুছে ফেলা হয়েছে');
-      }).catch(() => showToast('মুছতে সমস্যা হয়েছে!', true));
+      } catch (err) {
+        showToast(`মুছতে সমস্যা: ${err.message}`, true);
+      }
     };
 
-    saveWinnerBtn.addEventListener('click', () => {
+    saveWinnerBtn.addEventListener('click', async () => {
       const selected = presetWinnerSelect.value;
-      spinRef.update({ presetWinner: selected }).then(() => {
+      try {
+        await dbPatch({ presetWinner: selected });
+        await refreshFromFirebase();
         showToast(selected ? `বিজয়ী সেট হয়েছে: ${selected}` : 'র‍্যান্ডম বিজয়ী চালু হয়েছে');
-      }).catch(() => showToast('সেভ করা যায়নি!', true));
+      } catch (err) {
+        showToast(`সেভ হয়নি: ${err.message}`, true);
+      }
     });
 
-    saveTimerBtn.addEventListener('click', () => {
+    saveTimerBtn.addEventListener('click', async () => {
       const val = parseFloat(cooldownValue.value || '0');
       const unit = parseFloat(cooldownUnit.value || '1');
       const totalMins = Math.max(0, val * unit);
       const limit = Math.max(1, parseInt(dailyLimitInput.value || '20', 10));
-
-      spinRef.update({ cooldownMins: totalMins, dailyLimit: limit }).then(() => {
+      try {
+        await dbPatch({ cooldownMins: totalMins, dailyLimit: limit });
+        await refreshFromFirebase(true);
         showToast('সময় ও সীমা সেভ হয়েছে!');
-      }).catch(() => showToast('সেভ করা যায়নি!', true));
+      } catch (err) {
+        showToast(`সেভ হয়নি: ${err.message}`, true);
+      }
     });
 
     document.querySelectorAll('.chip').forEach(chip => {
@@ -694,49 +729,38 @@
       });
     });
 
-    resetCooldownBtn.addEventListener('click', () => {
-      spinRef.update({ lastSpinTs: 0, todayCount: 0 }).then(() => {
+    resetCooldownBtn.addEventListener('click', async () => {
+      try {
+        await dbPatch({ lastSpinTs: 0, todayCount: 0 });
+        await refreshFromFirebase();
         showToast('টাইমার ও আজকের স্পিন রিসেট হয়েছে');
-      }).catch(() => showToast('রিসেট করা যায়নি!', true));
+      } catch (err) {
+        showToast(`রিসেট হয়নি: ${err.message}`, true);
+      }
     });
 
-    resetAllBtn.addEventListener('click', () => {
+    resetAllBtn.addEventListener('click', async () => {
       if (!confirm('আপনি কি নিশ্চিত যে সব নাম ও সেটিংস মুছে ফেলতে চান?')) return;
-      spinRef.set({
-        names: [],
-        presetWinner: '',
-        cooldownMins: 0,
-        dailyLimit: 20,
-        lastSpinTs: 0,
-        todayCount: 0,
-        todayDate: '',
-        lastWinner: ''
-      }).then(() => {
+      try {
+        await dbPut({
+          names: [],
+          presetWinner: '',
+          cooldownMins: 0,
+          dailyLimit: 20,
+          lastSpinTs: 0,
+          todayCount: 0,
+          todayDate: '',
+          lastWinner: ''
+        });
+        await refreshFromFirebase(true);
         showToast('সব ডাটা মুছে ফেলা হয়েছে', true);
-      }).catch(() => showToast('সমস্যা হয়েছে!', true));
+      } catch (err) {
+        showToast(`সমস্যা: ${err.message}`, true);
+      }
     });
 
-    // Live Firebase Sync
-    spinRef.on('value', (snapshot) => {
-      const data = snapshot.val() || {};
-      currentState = {
-        names: data.names || [],
-        presetWinner: data.presetWinner || '',
-        cooldownMins: data.cooldownMins !== undefined ? data.cooldownMins : 0,
-        dailyLimit: data.dailyLimit !== undefined ? data.dailyLimit : 20,
-        lastSpinTs: data.lastSpinTs || 0,
-        todayCount: data.todayCount || 0,
-        todayDate: data.todayDate || '',
-        lastWinner: data.lastWinner || ''
-      };
-      syncStatus.textContent = '● Firebase লাইভ কানেক্টেড';
-      renderNames();
-      loadSettingsUI();
-    }, (error) => {
-      console.error(error);
-      syncStatus.style.color = '#f73d72';
-      syncStatus.textContent = 'Firebase সংযোগে সমস্যা হয়েছে (Rules চেক করুন)';
-    });
+    refreshFromFirebase(true);
+    setInterval(() => refreshFromFirebase(false), 3000);
   </script>
 </body>
 </html>
