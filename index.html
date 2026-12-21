@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>N.J.spin — অ্যাডমিন প্যানেল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e0b09;
+      --bg-radial: #231910;
+      --gold-light: #f6d591;
+      --gold-mid: #c99749;
+      --gold-dark: #7a5422;
+      --card-bg: rgba(24, 19, 15, 0.92);
+      --input-bg: rgba(14, 11, 9, 0.9);
+      --danger: #f73d72;
+      --success: #11a67e;
+      --text-main: #ffffff;
+      --text-muted: #b5a795;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: radial-gradient(circle at 50% 0%, var(--bg-radial) 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px 12px 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2b2117, #140f0b);
+      border: 1.5px solid var(--gold-mid);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--gold-light);
+      box-shadow: 0 0 12px rgba(201, 151, 73, 0.25);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--gold-light);
+      opacity: 0.9;
+    }
+
+    .open-user-btn {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: #140f0b;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-mid));
+      padding: 7px 12px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(201, 151, 73, 0.3);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1.2px solid rgba(201, 151, 73, 0.5);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge-count {
+      font-size: 12px;
+      background: rgba(201, 151, 73, 0.18);
+      color: var(--gold-light);
+      padding: 2px 9px;
+      border-radius: 20px;
+      border: 1px solid rgba(201, 151, 73, 0.4);
+    }
+
+    /* Inputs & Buttons */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(201, 151, 73, 0.45);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(246, 213, 145, 0.2);
+    }
+
+    .btn {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-mid));
+      color: #140f0b;
+    }
+
+    .btn-danger {
+      background: rgba(247, 61, 114, 0.18);
+      color: #ff6b93;
+      border: 1px solid rgba(247, 61, 114, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid rgba(201, 151, 73, 0.5);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Name List */
+    .name-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-top: 10px;
+    }
+
+    .name-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    .name-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #ff6b93;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 6px;
+      line-height: 1;
+    }
+
+    .empty-text {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 14px 0;
+    }
+
+    /* Form Groups */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .label {
+      display: block;
+      font-size: 13px;
+      color: #e6d8c3;
+      margin-bottom: 6px;
+    }
+
+    .helper {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Status Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--success);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(201, 151, 73, 0.14);
+      border: 1px solid rgba(201, 151, 73, 0.4);
+      color: var(--gold-light);
+      cursor: pointer;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mini-stat {
+      background: rgba(14, 11, 9, 0.8);
+      border: 1px solid rgba(201, 151, 73, 0.3);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .mini-stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .mini-stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .sync-status {
+      font-size: 12px;
+      text-align: center;
+      color: #11a67e;
+      margin-top: -6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="brand-logo">NJ</div>
+        <div>
+          <div class="brand-title">N.J.spin</div>
+          <div class="brand-sub">অ্যাডমিন কন্ট্রোল প্যানেল (Firebase Live)</div>
+        </div>
+      </div>
+      <a href="nj-spin-user-v3.html" target="_blank" class="open-user-btn">ইউজার প্যানেল ↗</a>
+    </div>
+
+    <div class="sync-status" id="syncStatus">Firebase-এর সাথে যুক্ত হচ্ছে...</div>
+
+    <!-- Participants Card -->
+    <div class="card">
+      <div class="card-title">
+        <span>অংশগ্রহণকারীদের নাম যোগ করুন (ইচ্ছেমতো)</span>
+        <span class="badge-count" id="nameCountBadge">0 জন</span>
+      </div>
+
+      <!-- Single Name Add -->
+      <div class="input-row">
+        <input type="text" id="newNameInput" placeholder="একটি করে নাম লিখুন..." />
+        <button class="btn btn-gold" id="addNameBtn">যোগ করুন</button>
+      </div>
+
+      <!-- Bulk Name Add -->
+      <div class="form-group">
+        <label class="label" for="bulkNamesInput">অথবা একসাথে ১০/২০ জন বা তার বেশি নাম লিখুন (প্রতি লাইনে একটি নাম বা কমা দিয়ে)</label>
+        <textarea id="bulkNamesInput" placeholder="রহিম&#10;করিম&#10;মেহেদি&#10;সাকিব&#10;তানভীর"></textarea>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-gold" id="bulkAddBtn">সবগুলো যোগ করুন</button>
+        <button class="btn btn-outline" id="bulkReplaceBtn">আগেরগুলো বদলে দিন</button>
+      </div>
+
+      <div class="name-list" id="nameList">
+        <div class="empty-text">এখনো কোনো নাম যোগ করা হয়নি</div>
+      </div>
+    </div>
+
+    <!-- Winner Control Card -->
+    <div class="card">
+      <div class="card-title">
+        <span>বিজয়ী নির্ধারণ (Winner Control)</span>
+      </div>
+
+      <div class="form-group">
+        <label class="label" for="presetWinnerSelect">পরবর্তী স্পিনে কে জিতবে?</label>
+        <select id="presetWinnerSelect">
+          <option value="">🎲 র‍্যান্ডম (যে কেউ জিতবে)</option>
+        </select>
+        <div class="helper">নির্দিষ্ট নাম সিলেক্ট করলে স্পিন সেই নামেই গিয়ে থামবে।</div>
+      </div>
+
+      <button class="btn btn-gold btn-full" id="saveWinnerBtn">বিজয়ী সেটিংস সেভ করুন</button>
+    </div>
+
+    <!-- Timer & Limit Card -->
+    <div class="card">
+      <div class="card-title">
+        <span>স্পিন সময় ও সীমা (Timer & Limit)</span>
+      </div>
+
+      <div class="grid-2 form-group">
+        <div>
+          <label class="label" for="cooldownValue">কত সময় পর পর স্পিন</label>
+          <input type="number" id="cooldownValue" min="0" step="1" placeholder="যেমন: 10" />
+        </div>
+        <div>
+          <label class="label" for="cooldownUnit">সময়ের একক</label>
+          <select id="cooldownUnit">
+            <option value="1">মিনিট</option>
+            <option value="60">ঘণ্টা</option>
+            <option value="1440">দিন</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quick-chips">
+        <span class="chip" data-val="0" data-unit="1">সীমাহীন (০)</span>
+        <span class="chip" data-val="5" data-unit="1">৫ মিনিট</span>
+        <span class="chip" data-val="30" data-unit="1">৩০ মিনিট</span>
+        <span class="chip" data-val="1" data-unit="60">১ ঘণ্টা</span>
+        <span class="chip" data-val="1" data-unit="1440">১ দিন</span>
+      </div>
+
+      <div class="form-group" style="margin-top: 14px;">
+        <label class="label" for="dailyLimitInput">দৈনিক সর্বোচ্চ স্পিন সংখ্যা</label>
+        <input type="number" id="dailyLimitInput" min="1" placeholder="যেমন: 20" />
+      </div>
+
+      <button class="btn btn-gold btn-full" id="saveTimerBtn">সময় ও সীমা সেভ করুন</button>
+    </div>
+
+    <!-- Live Status & Reset -->
+    <div class="card">
+      <div class="card-title">
+        <span>বর্তমান অবস্থা ও রিসেট</span>
+      </div>
+
+      <div class="stats-bar">
+        <div class="mini-stat">
+          <div class="mini-stat-label">সর্বশেষ বিজয়ী</div>
+          <div class="mini-stat-val" id="adminLastWinner">—</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">আজকের স্পিন</div>
+          <div class="mini-stat-val" id="adminTodayCount">0/20</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <button class="btn btn-outline" id="resetCooldownBtn">টাইমার রিসেট করুন</button>
+        <button class="btn btn-danger" id="resetAllBtn">সব ডাটা মুছুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">সেভ হয়েছে!</div>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAVBrAocCDXjj-0vnSkF330n9v6IEE5A00",
+      authDomain: "spen26-275f7.firebaseapp.com",
+      databaseURL: "https://spen26-275f7-default-rtdb.firebaseio.com",
+      projectId: "spen26-275f7",
+      storageBucket: "spen26-275f7.firebasestorage.app",
+      messagingSenderId: "93781535703",
+      appId: "1:93781535703:web:9dbcb6a11226ee843d67c2"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const spinRef = db.ref('nj_spin');
+
+    const SLICE_COLORS = [
+      '#1cc3ea',
+      '#088199',
+      '#11a67e',
+      '#266cf0',
+      '#8435e3',
+      '#c71fa3',
+      '#f73d72'
+    ];
+
+    const syncStatus = document.getElementById('syncStatus');
+    const newNameInput = document.getElementById('newNameInput');
+    const addNameBtn = document.getElementById('addNameBtn');
+    const bulkNamesInput = document.getElementById('bulkNamesInput');
+    const bulkAddBtn = document.getElementById('bulkAddBtn');
+    const bulkReplaceBtn = document.getElementById('bulkReplaceBtn');
+    const nameList = document.getElementById('nameList');
+    const nameCountBadge = document.getElementById('nameCountBadge');
+    const presetWinnerSelect = document.getElementById('presetWinnerSelect');
+    const saveWinnerBtn = document.getElementById('saveWinnerBtn');
+    const cooldownValue = document.getElementById('cooldownValue');
+    const cooldownUnit = document.getElementById('cooldownUnit');
+    const dailyLimitInput = document.getElementById('dailyLimitInput');
+    const saveTimerBtn = document.getElementById('saveTimerBtn');
+    const adminLastWinner = document.getElementById('adminLastWinner');
+    const adminTodayCount = document.getElementById('adminTodayCount');
+    const resetCooldownBtn = document.getElementById('resetCooldownBtn');
+    const resetAllBtn = document.getElementById('resetAllBtn');
+    const toast = document.getElementById('toast');
+
+    let currentState = {
+      names: [],
+      presetWinner: '',
+      cooldownMins: 0,
+      dailyLimit: 20,
+      lastSpinTs: 0,
+      todayCount: 0,
+      todayDate: '',
+      lastWinner: ''
+    };
+
+    function showToast(msg, isError = false) {
+      toast.textContent = msg;
+      toast.style.background = isError ? '#f73d72' : '#11a67e';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function getNames() {
+      if (!Array.isArray(currentState.names)) {
+        if (currentState.names && typeof currentState.names === 'object') {
+          return Object.values(currentState.names).filter(n => n && String(n).trim() !== '');
+        }
+        return [];
+      }
+      return currentState.names.filter(n => n && String(n).trim() !== '');
+    }
+
+    function parseBulkInput(rawText) {
+      return rawText
+        .split(/[
+,]+/)
+        .map(s => s.trim())
+        .filter(s => s.length > 0);
+    }
+
+    function renderNames() {
+      const names = getNames();
+      nameCountBadge.textContent = `${names.length} জন`;
+
+      if (names.length === 0) {
+        nameList.innerHTML = '<div class="empty-text">এখনো কোনো নাম যোগ করা হয়নি</div>';
+      } else {
+        nameList.innerHTML = names.map((name, idx) => `
+          <div class="name-item">
+            <div class="name-info">
+              <span class="color-dot" style="background: ${SLICE_COLORS[idx % SLICE_COLORS.length]}"></span>
+              <span>${idx + 1}. ${name}</span>
+            </div>
+            <button class="delete-btn" onclick="deleteName(${idx})" title="মুছুন">×</button>
+          </div>
+        `).join('');
+      }
+
+      const savedPreset = currentState.presetWinner || '';
+      presetWinnerSelect.innerHTML = '<option value="">🎲 র‍্যান্ডম (যে কেউ জিতবে)</option>' +
+        names.map(name => `<option value="${name}" ${name === savedPreset ? 'selected' : ''}>🎯 ${name}</option>`).join('');
+    }
+
+    function loadSettingsUI() {
+      const totalMins = parseFloat(currentState.cooldownMins || 0);
+      if (totalMins > 0 && totalMins % 1440 === 0) {
+        cooldownValue.value = totalMins / 1440;
+        cooldownUnit.value = '1440';
+      } else if (totalMins > 0 && totalMins % 60 === 0) {
+        cooldownValue.value = totalMins / 60;
+        cooldownUnit.value = '60';
+      } else {
+        cooldownValue.value = totalMins || 0;
+        cooldownUnit.value = '1';
+      }
+
+      const limit = parseInt(currentState.dailyLimit || 20, 10);
+      dailyLimitInput.value = limit;
+      adminLastWinner.textContent = currentState.lastWinner || '—';
+      adminTodayCount.textContent = `${currentState.todayCount || 0}/${limit}`;
+    }
+
+    addNameBtn.addEventListener('click', () => {
+      const val = newNameInput.value.trim();
+      if (!val) return showToast('অনুগ্রহ করে একটি নাম লিখুন!', true);
+      const names = getNames();
+      if (names.some(n => String(n).toLowerCase() === val.toLowerCase())) {
+        return showToast('এই নামটি ইতিমধ্যে তালিকায় আছে!', true);
+      }
+      names.push(val);
+      spinRef.update({ names }).then(() => {
+        newNameInput.value = '';
+        showToast('নাম সফলভাবে যোগ হয়েছে');
+      }).catch(() => showToast('সেভ করা যায়নি!', true));
+    });
+
+    newNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addNameBtn.click();
+    });
+
+    bulkAddBtn.addEventListener('click', () => {
+      const parsed = parseBulkInput(bulkNamesInput.value);
+      if (parsed.length === 0) return showToast('অন্তত একটি নাম লিখুন!', true);
+
+      const names = getNames();
+      let addedCount = 0;
+      parsed.forEach(p => {
+        if (!names.some(n => String(n).toLowerCase() === p.toLowerCase())) {
+          names.push(p);
+          addedCount++;
+        }
+      });
+
+      if (addedCount === 0) return showToast('সবগুলো নাম আগেই তালিকায় আছে!', true);
+
+      spinRef.update({ names }).then(() => {
+        bulkNamesInput.value = '';
+        showToast(`${addedCount}টি নতুন নাম যোগ হয়েছে!`);
+      }).catch(() => showToast('সেভ করা যায়নি!', true));
+    });
+
+    bulkReplaceBtn.addEventListener('click', () => {
+      const parsed = parseBulkInput(bulkNamesInput.value);
+      if (parsed.length === 0) return showToast('অন্তত একটি নাম লিখুন!', true);
+      const unique = [];
+      parsed.forEach(p => {
+        if (!unique.some(u => u.toLowerCase() === p.toLowerCase())) unique.push(p);
+      });
+
+      spinRef.update({ names: unique, presetWinner: '' }).then(() => {
+        bulkNamesInput.value = '';
+        showToast(`তালিকা আপডেট হয়েছে (${unique.length} জন)`);
+      }).catch(() => showToast('সেভ করা যায়নি!', true));
+    });
+
+    window.deleteName = function(idx) {
+      const names = getNames();
+      const removed = names.splice(idx, 1)[0];
+      const updates = { names };
+      if (currentState.presetWinner === removed) {
+        updates.presetWinner = '';
+      }
+      spinRef.update(updates).then(() => {
+        showToast('নাম মুছে ফেলা হয়েছে');
+      }).catch(() => showToast('মুছতে সমস্যা হয়েছে!', true));
+    };
+
+    saveWinnerBtn.addEventListener('click', () => {
+      const selected = presetWinnerSelect.value;
+      spinRef.update({ presetWinner: selected }).then(() => {
+        showToast(selected ? `বিজয়ী সেট হয়েছে: ${selected}` : 'র‍্যান্ডম বিজয়ী চালু হয়েছে');
+      }).catch(() => showToast('সেভ করা যায়নি!', true));
+    });
+
+    saveTimerBtn.addEventListener('click', () => {
+      const val = parseFloat(cooldownValue.value || '0');
+      const unit = parseFloat(cooldownUnit.value || '1');
+      const totalMins = Math.max(0, val * unit);
+      const limit = Math.max(1, parseInt(dailyLimitInput.value || '20', 10));
+
+      spinRef.update({ cooldownMins: totalMins, dailyLimit: limit }).then(() => {
+        showToast('সময় ও সীমা সেভ হয়েছে!');
+      }).catch(() => showToast('সেভ করা যায়নি!', true));
+    });
+
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        cooldownValue.value = chip.dataset.val;
+        cooldownUnit.value = chip.dataset.unit;
+      });
+    });
+
+    resetCooldownBtn.addEventListener('click', () => {
+      spinRef.update({ lastSpinTs: 0, todayCount: 0 }).then(() => {
+        showToast('টাইমার ও আজকের স্পিন রিসেট হয়েছে');
+      }).catch(() => showToast('রিসেট করা যায়নি!', true));
+    });
+
+    resetAllBtn.addEventListener('click', () => {
+      if (!confirm('আপনি কি নিশ্চিত যে সব নাম ও সেটিংস মুছে ফেলতে চান?')) return;
+      spinRef.set({
+        names: [],
+        presetWinner: '',
+        cooldownMins: 0,
+        dailyLimit: 20,
+        lastSpinTs: 0,
+        todayCount: 0,
+        todayDate: '',
+        lastWinner: ''
+      }).then(() => {
+        showToast('সব ডাটা মুছে ফেলা হয়েছে', true);
+      }).catch(() => showToast('সমস্যা হয়েছে!', true));
+    });
+
+    // Live Firebase Sync
+    spinRef.on('value', (snapshot) => {
+      const data = snapshot.val() || {};
+      currentState = {
+        names: data.names || [],
+        presetWinner: data.presetWinner || '',
+        cooldownMins: data.cooldownMins !== undefined ? data.cooldownMins : 0,
+        dailyLimit: data.dailyLimit !== undefined ? data.dailyLimit : 20,
+        lastSpinTs: data.lastSpinTs || 0,
+        todayCount: data.todayCount || 0,
+        todayDate: data.todayDate || '',
+        lastWinner: data.lastWinner || ''
+      };
+      syncStatus.textContent = '● Firebase লাইভ কানেক্টেড';
+      renderNames();
+      loadSettingsUI();
+    }, (error) => {
+      console.error(error);
+      syncStatus.style.color = '#f73d72';
+      syncStatus.textContent = 'Firebase সংযোগে সমস্যা হয়েছে (Rules চেক করুন)';
+    });
+  </script>
+</body>
+</html>
